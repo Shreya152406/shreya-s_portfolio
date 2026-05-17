@@ -38,7 +38,7 @@
     overflow-x: hidden;
   }
 
-  /* ——— CANVAS NOISE + GRID ——— */
+  /* ——— CANVAS BACKGROUND ——— */
   body::before {
     content: '';
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -60,6 +60,7 @@
     padding: 1.2rem 4rem;
     background: rgba(5,5,8,0.7);
     backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border2);
   }
   .nav-logo {
@@ -88,7 +89,7 @@
   .nav-cta:hover { background: var(--accent); color: #fff; box-shadow: 0 0 24px var(--glow); }
 
   /* ——— SECTIONS ——— */
-  section { position: relative; z-index: 1; }
+  section { position: relative; z-index: 1; width: 100%; }
 
   /* ——— HERO ——— */
   .hero {
@@ -186,7 +187,7 @@
   }
   @keyframes scrollPulse { 0%{opacity:0.3;transform:scaleY(0.6)} 50%{opacity:1;transform:scaleY(1)} 100%{opacity:0.3;transform:scaleY(0.6)} }
 
-  /* ——— 3D FLOATING CARDS ——— */
+  /* ——— STAT CARDS ——— */
   .floating-cards {
     margin-top: 1.5rem;
     display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
@@ -228,7 +229,8 @@
     font-weight: 800; letter-spacing: -0.03em;
     line-height: 1.1;
   }
-  .section-title span {
+  .section-title span, .section-title em {
+    font-style: normal;
     background: linear-gradient(135deg, var(--accent2), var(--teal));
     -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   }
@@ -237,26 +239,30 @@
   .about { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 3.5rem; }
   .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
-  .about-info { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
-  .info-row { display: flex; align-items: center; gap: 0.8rem; font-size: 0.9rem; }
-  .info-icon { font-size: 1rem; }
-  .info-label { color: var(--muted); min-width: 80px; }
-  .info-val { color: var(--text); }
+  
+  .about-info-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+  .ai-row { display: flex; align-items: center; gap: 0.8rem; font-size: 0.9rem; }
+  .ai-icon { font-size: 1rem; min-width: 20px; }
+  .ai-key { color: var(--muted); min-width: 80px; }
+  .ai-val { color: var(--text); }
 
-  .edu-card {
-    background: var(--card); border: 1px solid var(--border);
+  .edu-card, .edu-card-3d {
+    background: var(--card); border: 1px solid var(--border2);
     border-radius: 20px; padding: 2rem;
     position: relative; overflow: hidden;
+    transition: all 0.3s ease;
   }
-  .edu-card::before {
+  .edu-card-3d { border-color: rgba(123,110,246,0.25); }
+  .edu-card::before, .edu-card-3d::before {
     content: '';
     position: absolute; top: 0; left: 0; right: 0; height: 2px;
     background: linear-gradient(90deg, var(--accent), var(--teal));
   }
-  .edu-school { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.2rem; }
-  .edu-degree { color: var(--accent3); font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .edu-school { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--text); }
+  .edu-degree { color: var(--accent3); font-size: 0.9rem; margin: 0.3rem 0 0.5rem; }
   .edu-dates { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--muted); }
-  .edu-pct {
+  
+  .edu-pct, .pct-badge {
     display: inline-block;
     background: rgba(244,193,90,0.12); border: 1px solid rgba(244,193,90,0.25);
     color: var(--gold);
@@ -264,7 +270,12 @@
     font-family: 'Space Mono', monospace; font-size: 0.78rem;
     margin-top: 0.8rem;
   }
-  .edu-courses { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pct-badge {
+    background: rgba(123,110,246,0.15);
+    border-color: rgba(123,110,246,0.35);
+    color: var(--accent3);
+  }
+  .edu-courses, .edu-tags { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .mini-tag {
     background: var(--bg3); border: 1px solid var(--border2);
     padding: 0.2rem 0.6rem; border-radius: 100px;
@@ -354,7 +365,6 @@
   /* ——— TECHNOLOGIES ——— */
   .technologies { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
   .tech-groups { display: flex; flex-direction: column; gap: 2rem; margin-top: 3.5rem; }
-  .tech-group { }
   .tech-group-label {
     font-family: 'Space Mono', monospace;
     font-size: 0.72rem; color: var(--muted);
@@ -371,14 +381,9 @@
   .tech-pill:hover { background: rgba(123,110,246,0.15); border-color: var(--accent2); color: var(--accent3); transform: translateY(-2px); }
 
   /* ——— CONTACT ——— */
-  .contact {
-    padding: 7rem 4rem;
-    max-width: 1200px; margin: 0 auto;
-    text-align: center;
-  }
+  .contact { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; text-align: center; }
   .contact-box {
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: var(--card); border: 1px solid var(--border);
     border-radius: 28px; padding: 4rem 3rem;
     margin-top: 3.5rem; position: relative; overflow: hidden;
   }
@@ -426,7 +431,7 @@
   }
   .reveal.visible { opacity: 1; transform: none; }
 
-  /* ——— RESPONSIVE ——— */
+  /* ——— RESPONSIVE RESPONSIVENESS ——— */
   @media (max-width: 900px) {
     nav { padding: 1rem 1.5rem; }
     .nav-links { display: none; }
@@ -434,9 +439,12 @@
     .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .projects-grid { grid-template-columns: 1fr; }
     .ach-grid { grid-template-columns: 1fr; }
+    
+    .cursor-dot, .cursor-ring { display: none !important; }
+    .stat-card:hover, .project-card:hover { transform: none !important; }
   }
 
-  /* ——— CURSOR ——— */
+  /* ——— CURSOR INTERACTION ——— */
   .cursor-dot {
     position: fixed; width: 8px; height: 8px; border-radius: 50%;
     background: var(--accent2);
@@ -519,32 +527,41 @@
 
 <!-- ABOUT -->
 <section class="about" id="about">
-  <span class="section-label reveal">01 — About</span>
-  <h2 class="section-title reveal">Crafting <span>digital</span> experiences</h2>
+  <div class="reveal"><span class="section-label">01 · About</span></div>
+  <h2 class="section-title reveal">Crafting <span>intelligent</span><br>digital experiences</h2>
   <div class="about-grid">
-    <div class="about-text reveal">
-      <p>Hi! I'm Shreya, a Computer Science graduate from Kolhapur, Maharashtra. I'm passionate about building things that sit at the intersection of practical engineering and intelligent systems.</p>
-      <p>During my diploma at D. Y. Patil Polytechnic, I explored machine learning, networked systems, and software testing — while shipping real projects that solve real problems.</p>
-      <p>Whether it's an AR SaaS platform for restaurants, a license-scan security system, or a local issue tracker — I love turning ideas into working products.</p>
-      <div class="about-info">
-        <div class="info-row">
-          <span class="info-icon">📍</span>
-          <span class="info-label">Location</span>
-          <span class="info-val">Kolhapur, Maharashtra</span>
-        </div>
-        <div class="info-row">
-          <span class="info-icon">📧</span>
-          <span class="info-label">Email</span>
-          <span class="info-val">shreyajoshi1524@gmail.com</span>
-        </div>
-        <div class="info-row">
-          <span class="info-icon">📱</span>
-          <span class="info-label">Phone</span>
-          <span class="info-val">7709011520</span>
-        </div>
+    <div class="reveal">
+      <div class="about-text">
+        <p>Hi, I'm Shreya — a Computer Science engineer from Kolhapur, Maharashtra, currently pursuing my <strong style="color:var(--accent3);font-weight:500">B.Tech in Computer Science & Engineering</strong> at DYP College of Engineering and Technology, in my 3rd year with a strong 8.89 CGPA.</p>
+        <p>From AR-powered restaurant platforms to IoT safety systems, I love turning complex ideas into elegant, working products. I've earned top ranks, competition prizes, and real industry experience along the way.</p>
+        <p>Currently exploring opportunities where I can push the boundaries of what web and ML can do together.</p>
+      </div>
+      <div class="about-info-list">
+        <div class="ai-row"><span class="ai-icon">📍</span><span class="ai-key">Location</span><span class="ai-val">Kolhapur, Maharashtra</span></div>
+        <div class="ai-row"><span class="ai-icon">📧</span><span class="ai-key">Email</span><span class="ai-val">shreyajoshi1524@gmail.com</span></div>
+        <div class="ai-row"><span class="ai-icon">📱</span><span class="ai-key">Phone</span><span class="ai-val">+91 7709011520</span></div>
+        <div class="ai-row"><span class="ai-icon">🔗</span><span class="ai-key">LinkedIn</span><span class="ai-val">Shreya Joshi</span></div>
       </div>
     </div>
-    <div class="reveal">
+    <div class="reveal" style="display:flex;flex-direction:column;gap:1.2rem">
+ 
+      <!-- B.Tech Card — current -->
+      <div class="edu-card-3d">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem">
+          <div class="edu-school">DYP College of Engineering &amp; Technology</div>
+          <span style="font-family:'Space Mono',monospace;font-size:0.65rem;background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.3);color:#4ade80;padding:0.18rem 0.6rem;border-radius:100px;white-space:nowrap;margin-left:0.5rem">Current</span>
+        </div>
+        <div class="edu-degree">B.Tech · Computer Science &amp; Engineering</div>
+        <div class="edu-dates">3rd Year · Ongoing</div>
+        <div class="pct-badge">⭐ &nbsp;8.89 CGPA</div>
+        <div class="edu-tags">
+          <span class="mini-tag">Data Structures</span>
+          <span class="mini-tag">Algorithms</span>
+          <span class="mini-tag">Computer Networks</span>
+          <span class="mini-tag">AI &amp; ML</span>
+        </div>
+      </div>
+ 
       <div class="edu-card">
         <div class="edu-school">Dr. D.Y. Patil Polytechnic</div>
         <div class="edu-degree">Diploma in Computer Science</div>
@@ -597,7 +614,7 @@
       </div>
     </div>
 
-    <div class="project-card reveal" style="transition-delay:0.1s">
+    <div class="project-card reveal">
       <div class="proj-icon" style="background:rgba(45,212,191,0.12)">🚗</div>
       <div class="proj-name">Licence Scan Safety Machine</div>
       <div class="proj-desc">Smart vehicle security system that uses driving license scanning to unlock and start a car, while verifying the driver's 18+ age eligibility in real time.</div>
@@ -609,7 +626,7 @@
       </div>
     </div>
 
-    <div class="project-card reveal" style="transition-delay:0.2s">
+    <div class="project-card reveal">
       <div class="proj-icon" style="background:rgba(251,113,133,0.12)">🗺️</div>
       <div class="proj-name">FixIt Hub</div>
       <div class="proj-desc">An app enabling users to report and track local civic issues through real-time photo and video submissions, fostering community-driven problem-solving.</div>
@@ -636,7 +653,7 @@
       </div>
     </div>
 
-    <div class="ach-card reveal" style="transition-delay:0.1s">
+    <div class="ach-card reveal">
       <div class="ach-medal medal-gold">🏆</div>
       <div>
         <div class="ach-title">1st Rank — D.Y. Patil Polytechnic, Kolhapur</div>
@@ -644,7 +661,7 @@
       </div>
     </div>
 
-    <div class="ach-card reveal" style="transition-delay:0.15s">
+    <div class="ach-card reveal">
       <div class="ach-medal medal-silver">🥉</div>
       <div>
         <div class="ach-title">3rd Prize — Poster Presentation at SPARK 2K24</div>
@@ -725,55 +742,63 @@
 </footer>
 
 <script>
-// Custom cursor
+// Custom cursor setup
 const dot = document.getElementById('cursorDot');
 const ring = document.getElementById('cursorRing');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{
-  mx=e.clientX; my=e.clientY;
-  dot.style.left=mx+'px'; dot.style.top=my+'px';
-});
-function animRing(){
-  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
-  ring.style.left=rx+'px'; ring.style.top=ry+'px';
-  requestAnimationFrame(animRing);
+let mx=0, my=0, rx=0, ry=0;
+
+if (window.innerWidth > 900) {
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+  });
+  
+  function animRing(){
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Stat cards interaction
+  document.querySelectorAll('.stat-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(400px) rotateY(${x * 14}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(400px) rotateY(0) rotateX(0)';
+    });
+  });
+
+  // Project cards structural hover parameters
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 7}deg) translateY(-8px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(800px) rotateY(0) rotateX(0)';
+    });
+  });
 }
-animRing();
 
-// 3D card tilt on stat cards
-document.querySelectorAll('.stat-card').forEach(card=>{
-  card.addEventListener('mousemove',e=>{
-    const r=card.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width-0.5;
-    const y=(e.clientY-r.top)/r.height-0.5;
-    card.style.transform=`perspective(400px) rotateY(${x*14}deg) rotateX(${-y*10}deg) translateY(-4px)`;
+// Global Intersection Observer for scroll animations
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ 
+      e.target.classList.add('visible'); 
+      obs.unobserve(e.target); 
+    }
   });
-  card.addEventListener('mouseleave',()=>{
-    card.style.transform='perspective(400px) rotateY(0) rotateX(0)';
-  });
-});
+}, { threshold: 0.05 });
 
-// Project card 3D tilt
-document.querySelectorAll('.project-card').forEach(card=>{
-  card.addEventListener('mousemove',e=>{
-    const r=card.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width-0.5;
-    const y=(e.clientY-r.top)/r.height-0.5;
-    card.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*7}deg) translateY(-8px)`;
-  });
-  card.addEventListener('mouseleave',()=>{
-    card.style.transform='perspective(800px) rotateY(0) rotateX(0)';
-  });
-});
-
-// Scroll reveal
-const reveals=document.querySelectorAll('.reveal');
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
-  });
-},{threshold:0.12});
-reveals.forEach(el=>obs.observe(el));
+reveals.forEach(el => obs.observe(el));
 </script>
 </body>
 </html>
