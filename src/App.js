@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Mail,
   Phone,
-  Linkedin,
   Cpu,
   Terminal,
   Smartphone,
